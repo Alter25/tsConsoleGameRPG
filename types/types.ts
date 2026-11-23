@@ -1,4 +1,4 @@
-import { MAPSIZE } from "../gameConfigs/globalConfig";
+import Mapa from "../Map/map";
 export type Menu = "Nueva partida" | "Continuar partida" | "Ayuda" | "Salir";
 
 
@@ -13,19 +13,19 @@ export class Position {
     this.z = z;
   }
   set x(v: number) {
-    this.#x = v <= 0 ? 0 : v < MAPSIZE ? v : MAPSIZE - 1;
+    this.#x = v <= 0 ? 0 : v < Mapa.mapsize ? v : Mapa.mapsize - 1;
   }
   get x(): number {
     return this.#x;
   }
   set y(v: number) {
-    this.#y = v <= 0 ? 0 : v < MAPSIZE ? v : MAPSIZE - 1;
+    this.#y = v <= 0 ? 0 : v < Mapa.mapsize ? v : Mapa.mapsize - 1;
   }
   get y(): number {
     return this.#y;
   }
   set z(v: number) {
-    this.#z = v <= 0 ? 0 : v < MAPSIZE ? v : MAPSIZE - 1;
+    this.#z = v <= 0 ? 0 : v < Mapa.mapsize ? v : Mapa.mapsize - 1;
   }
   get z(): number {
     return this.#z;

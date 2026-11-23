@@ -1,4 +1,3 @@
-import drawMap from "../Map/map";
 import { print, readLine } from "../inputs/IO";
 import { MAXCHAR, FRAMECHAR, MENUOPTIONS, MenuChoise } from "../gameConfigs/globalConfig";
 //menu donde se muestran las opciones
@@ -19,6 +18,7 @@ export const frame = (text: string): string => {
   return resultText.join("");
 }
 export default async function startMenu() {
+  // update();
   print("que decision tomaras?:    ");
   let action;
   let salir = false;
@@ -27,23 +27,17 @@ export default async function startMenu() {
     action = await readLine();
     action = String(action).toLowerCase().trim();
     switch (action) {
-      case "1":
       case MenuChoise[1]?.toString().toLowerCase(): {
         ;
       } break;
-      case "2":
       case MenuChoise[2]?.toString().toLowerCase(): {
         ;
       } break;
-      case "3":
       case MenuChoise[3]?.toString().toLowerCase(): {
-        drawMap();
       } break;
-      case "4":
       case MenuChoise[4]?.toString().toLowerCase(): {
         ;
       } break;
-      case "5":
       case MenuChoise[5]?.toString().toLowerCase(): {
         salir = true;
       } break;

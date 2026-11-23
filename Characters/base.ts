@@ -1,4 +1,3 @@
-import { MAPSIZE } from "../gameConfigs/globalConfig";
 import { Position } from "../types/types";
 interface Stats {
   health: number;

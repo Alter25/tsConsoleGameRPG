@@ -1,4 +1,3 @@
-import { Position } from "../../types/types";
 import Base from "../base";
 
 export default class NPC extends Base {

@@ -16,7 +16,9 @@ export enum MenuChoise {
 export const MENUOPTIONS = ["Nueva partida", "Continuar partida", "Mostrar mapa", "Ayuda", "Salir"];
 
 
-export const MISIONES: Misions[] = [{ "Busca tu nombre": { nivel: 1, story: "vas por tu nombre", description: "Obten tu nombre" } }];
+export const MISIONES: Misions[] = [
+  { "Busca tu nombre": { nivel: 1, story: "En tu pueblo, el nombre se les asigna a las personas a partir de los 12; antes de eso es un desperdicio pues pocos superan esa edad.", description: "Busca al sacerdote local para que te asigne tu nombre." } }
+];
 
 export const HISTORIA = `Eres una persona de a penas 12 primaveras, aun no tienes un nombre
 y  mucho menos un centavo. 

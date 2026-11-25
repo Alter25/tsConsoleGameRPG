@@ -3,12 +3,12 @@ import type { Position } from "../Utils/Position.ts";
 
 type TileSpot = "free" | "wall" | "player" | "enemy";
 
-enum TILES {
+export enum TILES {
   Free = "□",
   Wall = "█",
 }
 
-type Tilemap = Record<TileSpot, TILES>;
+export type Tilemap = Record<TileSpot, TILES>;
 
 export default class Mapa {
   static mapsize = 32;

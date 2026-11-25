@@ -1,3 +1,4 @@
+import { TILES } from "../Map/map";
 import { Position } from "../Utils/Position";
 
 interface Stats {
@@ -18,7 +19,7 @@ export interface Drawable {
 }
 
 export abstract class Entity implements Drawable {
-  char: string = "";
+  char: string = "x";
   position: Position = new Position();
   get x(): number {
     return this.position.x;
@@ -30,7 +31,7 @@ export abstract class Entity implements Drawable {
     //aqui ira el codigo de modificacion del mapa real y se colocara
     //el caracter correspondiente a la instancia.
     const fila = mapa[this.x];
-    if (fila && fila[this.y] === "#") {
+    if (fila && fila[this.y] === TILES.Free) {
       fila[this.y] = this.char;
     }
   }

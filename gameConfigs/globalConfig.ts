@@ -1,6 +1,11 @@
 export const MAXCHAR = 32;
 export const FRAMECHAR = "%";
-
+interface Mision {
+  nivel: number;
+  story?: string;
+  description: string;
+}
+type Misions = Record<string, Mision>;
 export enum MenuChoise {
   "Nueva partida",
   "Continuar partida",
@@ -11,7 +16,9 @@ export enum MenuChoise {
 export const MENUOPTIONS = ["Nueva partida", "Continuar partida", "Mostrar mapa", "Ayuda", "Salir"];
 
 
-export const HISTORIA = `Eres una persona de a penas 12 primaveras, aun no tienes un nomber
+export const MISIONES: Misions[] = [{ "Busca tu nombre": { nivel: 1, story: "vas por tu nombre", description: "Obten tu nombre" } }];
+
+export const HISTORIA = `Eres una persona de a penas 12 primaveras, aun no tienes un nombre
 y  mucho menos un centavo. 
 Tu madre y tu unica hermana han muerto en la ultima plaga.
 Tu padre te ha presentado a tu nueva madre y tu no la has aceptado.

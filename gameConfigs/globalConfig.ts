@@ -1,4 +1,4 @@
-export const MAXCHAR = 32;
+export const MAXCHAR = 48;
 export const FRAMECHAR = "%";
 interface Mision {
   nivel: number;

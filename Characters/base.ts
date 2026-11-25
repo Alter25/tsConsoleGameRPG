@@ -1,4 +1,5 @@
-import { Position } from "../types/types";
+import { Position } from "../Utils/Position";
+
 interface Stats {
   health: number;
   mana: number;

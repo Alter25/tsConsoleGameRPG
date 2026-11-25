@@ -24,10 +24,18 @@ export default async function startMenu() {
   const map = new Mapa();
   let action;
   let salir = false;
-  do {
+
+  const opciones = () => {
+    print("");
     MENUOPTIONS.forEach((element: string, index: number) => print(`> [${index + 1}]: ${element}`));
+    print("");
+  }
+
+  do {
     action = await readLine();
     action = String(action).toLowerCase().trim();
+    opciones();
+
     switch (action) {
       case "1":
       case MenuChoise[1]?.toString().toLowerCase(): {
@@ -35,11 +43,11 @@ export default async function startMenu() {
       } break;
       case "2":
       case MenuChoise[2]?.toString().toLowerCase(): {
-        map.draw();
         ;
       } break;
       case "3":
       case MenuChoise[3]?.toString().toLowerCase(): {
+        map.draw();
       } break;
       case "4":
       case MenuChoise[4]?.toString().toLowerCase(): {

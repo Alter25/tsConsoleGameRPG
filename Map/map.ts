@@ -1,5 +1,5 @@
 import { print } from "../inputs/IO";
-import type { Position } from "../types/types";
+import type { Position } from "../Utils/Position.ts";
 
 type TileSpot = "free" | "wall" | "player" | "enemy";
 
@@ -15,7 +15,7 @@ export default class Mapa {
   map: Tilemap[][] = [];
   constructor() {
     for (let i = 0; i < Mapa.mapsize; i++) {
-      const row = new Array(Mapa.mapsize).fill(TILES.Wall);
+      const row = new Array(Mapa.mapsize).fill(TILES.Free);
       this.map.push(row);
     }
   }

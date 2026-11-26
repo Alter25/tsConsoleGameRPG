@@ -1,1 +1,17 @@
-//process.stdout.write("\x1b[2J\x1b[3J\x1b[H");
+export const isAnagram = (words: string[]): boolean => {
+  let [firstWord, secondWord] = words;
+  let coincidence: number = 0;
+  firstWord.split("").forEach((letra, index) => {
+    if (secondWord.includes(letra)) {
+      coincidence++;
+      secondWord = secondWord.split("").splice(index).join("");
+    }
+  })
+  if (coincidence === firstWord.length) {
+    return true;
+  }
+  if (coincidence > firstWord.length - 2) {
+    return true;
+  }
+  return false;
+}

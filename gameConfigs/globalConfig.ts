@@ -7,13 +7,13 @@ interface Mision {
 }
 type Misions = Record<string, Mision>;
 export enum MenuChoise {
-  "Nueva partida",
-  "Continuar partida",
-  "Mostrar mapa",
-  "Ayuda",
-  "Salir"
+  "nueva partida",
+  "continuar partida",
+  "mostrar mapa",
+  "ayuda",
+  "salir"
 }
-export const MENUOPTIONS = ["Nueva partida", "Continuar partida", "Mostrar mapa", "Ayuda", "Salir"];
+export const MENUOPTIONS = ["nueva partida", "continuar partida", "mostrar mapa", "ayuda", "salir"];
 
 
 export const MISIONES: Misions[] = [

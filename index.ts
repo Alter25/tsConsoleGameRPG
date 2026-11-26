@@ -5,7 +5,7 @@ import { print } from "./inputs/IO";
 import frame from "./Ui/Ui";
 import startMenu from "./Menu/MenuOptions";
 //esto sera un bucle que cumpla ciertas condiciones para seguir.
+export const statedGame = false; // para mostrar el menu principal o no segun haya comenzado la partida.
 const personajes: Base[] = [];
 const mapas: Tilemap[] = [];
-print(frame(HISTORIA));
 startMenu();

@@ -15,3 +15,7 @@ export const isAnagram = (words: string[]): boolean => {
   }
   return false;
 }
+export function itExist(word: string, wordList: string[]) {
+  const result = wordList.filter(w => isAnagram([word, w]));
+  return result[0];
+}

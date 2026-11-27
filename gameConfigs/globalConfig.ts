@@ -6,6 +6,7 @@ interface Mision {
   description: string;
 }
 type Misions = Record<string, Mision>;
+type OptionsTypes = "nueva partida" | "continuar partida" | "mostrar mapa" | "ayuda" | "salir";
 export enum MenuChoise {
   "nueva partida",
   "continuar partida",
@@ -13,7 +14,7 @@ export enum MenuChoise {
   "ayuda",
   "salir"
 }
-export const MENUOPTIONS = ["nueva partida", "continuar partida", "mostrar mapa", "ayuda", "salir"];
+export const MENUOPTIONS: OptionsTypes[] = ["nueva partida", "continuar partida", "mostrar mapa", "ayuda", "salir"];
 
 
 export const MISIONES: Misions[] = [

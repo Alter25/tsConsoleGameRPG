@@ -6,4 +6,5 @@ la adaptacion del uso de nvim como es debido.
 - La idea es un juego por turnos estilo rpg.
 -- Crear
 --- Interfaz de input.
+--- Menu: funcion que acepta una lista de opciones y retorna la opcion seleccionada.
 --- Ciclo del juego.

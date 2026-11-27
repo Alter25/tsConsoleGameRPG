@@ -1,4 +1,6 @@
-import { statedGame } from "..";
+import getSelectedOption from "./getSelectedOptions";
+import { isAnagram, itExist } from "../Utils/libs";
+import { startedGame } from "..";
 import Mapa from "../Map/map";
 import { print, readLine } from "../inputs/IO";
 import { MENUOPTIONS, MenuChoise } from "../gameConfigs/globalConfig";
@@ -15,26 +17,27 @@ export default async function startMenu() {
   const map = new Mapa();
   let salir = false;
 
-  const opcionesIniciales = () => {
-    let opList = "";
-    MENUOPTIONS.forEach((element, index) => {
-      opList = opList.concat(element);
-      index > 3 && !opList.includes("\n") ? opList = opList.concat("\n") : opList = opList.concat("\t");
-    })
-    print(opList);
-  }
 
   do {
-
-    statedGame ?? opcionesIniciales();
-    print("que decision tomaras?:    ");
+  
+    print("\t>:");
     const action = (await readLine()).toLowerCase();
-    switch (MENUOPTIONS.indexOf(action)) {
-      case MenuChoise["continuar partida"]: {
+    const selection = itExist(action, MENUOPTIONS);
+    switch (selection) {
+      case "nueva partida": {
+        print("newgame");
+      } break;
+      case "continuar partida": {
         ;
       } break;
-      case MenuChoise["mostrar mapa"]: {
+      case "mostrar mapa": {
         map.draw();
+      } break;
+      case "ayuda": {
+        ;
+      } break;
+      case "salir": {
+        salir = true;
       }
     }
   } while (!salir);

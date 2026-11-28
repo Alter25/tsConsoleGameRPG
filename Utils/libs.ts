@@ -1,21 +1,22 @@
-export const isAnagram = (words: string[]): boolean => {
-  let [firstWord, secondWord] = words;
-  let coincidence: number = 0;
-  firstWord.split("").forEach((letra, index) => {
-    if (secondWord.includes(letra)) {
+type Words = "Nueva partida" | "Continuar partida" | "Ayuda" | "Salir";
+const wordList: Words[] = ["Nueva partida", "Ayuda"];
+function isAnagram(firstWord: string, secondWord: string): boolean {
+  const tmp = secondWord.toLowerCase().split("");
+  let coincidence = 0;
+  firstWord.toLowerCase().split("").forEach(letter => {
+    if (tmp.includes(letter)) {
+      const index = tmp.indexOf(letter);
+      tmp.splice(index, 1);
       coincidence++;
-      secondWord = secondWord.split("").splice(index).join("");
     }
   })
-  if (coincidence === firstWord.length) {
-    return true;
-  }
-  if (coincidence > firstWord.length - 2) {
-    return true;
-  }
-  return false;
+  return coincidence >= firstWord.length - 1 && firstWord.length === secondWord.length;
 }
-export function itExist(word: string, wordList: string[]) {
-  const result = wordList.filter(w => isAnagram([word, w]));
-  return result[0];
+
+function isSame(word: string, list: Words[]) {
+  for (let palabra of list) {
+    if (isAnagram(word, palabra)) {
+      return palabra;
+    }
+  }
 }

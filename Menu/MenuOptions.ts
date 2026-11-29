@@ -1,10 +1,8 @@
 import { welcome } from "../data/gameData";
 import getSelectedOption from "./getSelectedOptions";
-import { MENUCHOISE } from "../types/types";
-import type { OptionsTypes } from "../types/types";
+import type { MENUCHOISE, OptionsTypes } from "../types/types";
 import Mapa from "../Map/map";
 import { print } from "../inputs/IO";
-const startOptions: OptionsTypes[] = ["nueva partida", "continuar partida", "ayuda", "salir"];
 function newGame() {
 
 
@@ -25,17 +23,23 @@ export let startActions: MENUCHOISE = {
 //de opciones y retorna la opcion seleccionada
 export default async function startMenu() {
   // update();
-  print(welcome);
+  const startOptions: OptionsTypes[] = ["nueva partida", "continuar partida", "ayuda", "salir"];
   startActions.salir = () => salir = !salir;
   const map = new Mapa();
   let salir = false;
   let justStarted = true;
 
-
   do {
     if (justStarted) {
-      getSelectedOption(startOptions, startActions);
+      print(welcome);
     }
-
+    await getSelectedOption(startOptions, startActions);
   } while (!salir);
 }
+
+
+
+
+
+
+////

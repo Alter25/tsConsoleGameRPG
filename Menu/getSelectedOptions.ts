@@ -1,4 +1,5 @@
-import { OptionsTypes } from "../types/types";
+import { print } from "../inputs/IO";
+import type { OptionsTypes } from "../types/types";
 import { isCoincident } from "../Utils/libs";
 import frame from "../Ui/Ui";
 import { readLine } from "../inputs/IO";
@@ -9,7 +10,7 @@ export default async function getSelectedOption(optionList: OptionsTypes[], fnLi
     opList = opList.concat(element as string);
     index > 3 && !opList.includes("\n") ? opList = opList.concat("\n") : opList = opList.concat("\t");
   })
-  frame(opList);
+  print(frame(opList));
   const selectedOption = await readLine();
   fnList[isCoincident(selectedOption, optionList)]?.();
 } 

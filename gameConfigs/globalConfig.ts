@@ -1,22 +1,13 @@
+import type { MENUCHOISE } from "../types/types";
 export const MAXCHAR = 48;
 export const FRAMECHAR = "%";
-interface Mision {
+
+export interface Mision {
   nivel: number;
   story?: string;
   description: string;
 }
-type Misions = Record<string, Mision>;
-type OptionsTypes = "nueva partida" | "continuar partida" | "mostrar mapa" | "ayuda" | "salir";
-export enum MenuChoise {
-  "nueva partida",
-  "continuar partida",
-  "mostrar mapa",
-  "ayuda",
-  "salir"
-}
-export const MENUOPTIONS: OptionsTypes[] = ["nueva partida", "continuar partida", "mostrar mapa", "ayuda", "salir"];
-
-
+export type Misions = Record<string, Mision>;
 export const MISIONES: Misions[] = [
   { "Busca tu nombre": { nivel: 1, story: "En tu pueblo, el nombre se les asigna a las personas a partir de los 12; antes de eso es un desperdicio pues pocos superan esa edad.", description: "Busca al sacerdote local para que te asigne tu nombre." } }
 ];
@@ -29,3 +20,5 @@ Has discutido con tu padre y ahora te has quedado sin refugio.
 Te han corrido de casa para que te busques la vida.
 Procedes de un pueblo de solo 300 habitantes, en su mayoria campesinos, casi nadie sabe leer o escribir y tu tampoco,
 pero eres bastante bueno para buscar pelea y lo que eso representa.`;
+
+

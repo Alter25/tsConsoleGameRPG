@@ -8,4 +8,5 @@ import startMenu from "./Menu/MenuOptions";
 export const startedGame = false; // para mostrar el menu principal o no segun haya comenzado la partida.
 const personajes: Base[] = [];
 const mapas: Tilemap[] = [];
+//Menu principal
 startMenu();

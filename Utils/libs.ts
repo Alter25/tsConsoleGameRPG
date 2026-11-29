@@ -1,6 +1,5 @@
-type Words = "Nueva partida" | "Continuar partida" | "Ayuda" | "Salir";
-const wordList: Words[] = ["Nueva partida", "Ayuda"];
-function isAnagram(firstWord: string, secondWord: string): boolean {
+import { OptionsTypes } from "../types/types";
+export function isAnagram(firstWord: string, secondWord: string): boolean {
   const tmp = secondWord.toLowerCase().split("");
   let coincidence = 0;
   firstWord.toLowerCase().split("").forEach(letter => {
@@ -13,10 +12,11 @@ function isAnagram(firstWord: string, secondWord: string): boolean {
   return coincidence >= firstWord.length - 1 && firstWord.length === secondWord.length;
 }
 
-function isSame(word: string, list: Words[]) {
+export function isCoincident(word: string, list: OptionsTypes[]): OptionsTypes {
   for (let palabra of list) {
     if (isAnagram(word, palabra)) {
       return palabra;
     }
   }
+  return "default";
 }

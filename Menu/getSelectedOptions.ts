@@ -1,7 +1,9 @@
+import { OptionsTypes } from "../types/types";
+import { isCoincident } from "../Utils/libs";
 import frame from "../Ui/Ui";
 import { readLine } from "../inputs/IO";
-
-export default async function getSelectedOption(optionList: string[], fn: (() => void)[]) {
+import type { MENUCHOISE } from "../types/types";
+export default async function getSelectedOption(optionList: OptionsTypes[], fnList: MENUCHOISE) {
   let opList = "";
   optionList.forEach((element, index) => {
     opList = opList.concat(element as string);
@@ -9,5 +11,5 @@ export default async function getSelectedOption(optionList: string[], fn: (() =>
   })
   frame(opList);
   const selectedOption = await readLine();
-  fn[]
+  fnList[isCoincident(selectedOption, optionList)]?.();
 } 

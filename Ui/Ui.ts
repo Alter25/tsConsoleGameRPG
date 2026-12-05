@@ -1,15 +1,24 @@
 import { MAXCHAR, FRAMECHAR } from "../gameConfigs/globalConfig";
-export default function frame(text: string, maxchar: number = MAXCHAR): string {
-  const resultText = [];
-  const tempText = text.split("");
-  const tab = " ".repeat(2);
-  resultText.push(FRAMECHAR.repeat(maxchar + 6), "\n");
-  resultText.push(FRAMECHAR, tab, " ".repeat(maxchar), tab, FRAMECHAR, "\n");
+//frame es una funcion que crea un marco usando un caracter elegido al momento en la funcion.
+//
+export default function frame(text: string, charLength: number = MAXCHAR): string {
+  const resultText = [];//array vacio
+  const tempText = text.split("");//dividimos y asignamos
+  const tab = " ".repeat(2);//simulamos tabulacion
+  resultText.push(FRAMECHAR.repeat(charLength + 6), "\n"); // la linea superior.
+  resultText.push(FRAMECHAR, tab, " ".repeat(charLength), tab, FRAMECHAR, "\n"); //espacio superior
   while (tempText.length > 0) {
-    const rightMargin = maxchar - tempText.length;
-    resultText.push(FRAMECHAR, tab, tempText.splice(0, maxchar).join(""), tempText.length < 1 ? " ".repeat(rightMargin) : "", tab, FRAMECHAR, "\n");
+    const rightMargin = charLength - tempText.length;
+    resultText.push(FRAMECHAR, tab, tempText.splice(0, charLength).join("")
+      , tempText.length < 1 ? " ".repeat(rightMargin) : "", tab, FRAMECHAR, "\n");
   }
-  resultText.push(FRAMECHAR, tab, " ".repeat(maxchar), tab, FRAMECHAR, "\n");
-  resultText.push(FRAMECHAR.repeat(maxchar + 6), "\n");
+  resultText.push(FRAMECHAR, tab, " ".repeat(charLength), tab, FRAMECHAR, "\n"); // espacio inferior
+  resultText.push(FRAMECHAR.repeat(charLength + 6), "\n");//linea inferior
   return resultText.join("");
+}
+
+function f(text: string, charLength: number) {
+  //contar los caracters
+  const words = text.length / text.split(" ").length;
+  const resultado: string[][] = Array.from({ length:})
 }

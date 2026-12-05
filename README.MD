@@ -8,3 +8,5 @@ la adaptacion del uso de nvim como es debido.
 --- Interfaz de input.
 --- Menu: funcion que acepta una lista de opciones y retorna la opcion seleccionada.
 --- Ciclo del juego.
+ayuda    nuevo juego    default    continuar juego
+ayuda    nuevo juego   default    continuar juego

@@ -10,7 +10,7 @@ export default async function getSelectedOption(optionList: OptionsTypes[], fnLi
     opList = opList.concat(element as string);
     index > 3 && !opList.includes("\n") ? opList = opList.concat("\n") : opList = opList.concat("\t");
   })
-  print(frame(opList));
+  print(frame(opList, opList.length));
   const selectedOption = await readLine();
   fnList[isCoincident(selectedOption, optionList)]?.();
 } 
